@@ -25,9 +25,7 @@ const mockDatas = [
   },
 ];
 
-// eslint-disable-next-line react-refresh/only-export-components
 export const TodoStateContext = createContext([]);
-// eslint-disable-next-line react-refresh/only-export-components
 export const TodoDispatchContext = createContext({});
 
 class ActionType {
