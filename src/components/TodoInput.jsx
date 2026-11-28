@@ -1,5 +1,5 @@
 import "./TodoInput.css";
-import { useRef, useState } from "react";
+import { memo, useRef, useState } from "react";
 import PropTypes from "prop-types";
 
 const TodoInput = ({ onCreateTodo }) => {
@@ -47,4 +47,6 @@ TodoInput.propTypes = {
   onCreateTodo: PropTypes.func.isRequired,
 };
 
-export default TodoInput;
+export default memo(TodoInput, () => {
+  return true;
+});
