@@ -1,13 +1,6 @@
 import "./TodoItem.css";
 import PropTypes from "prop-types";
-
-function toLocalDateTimeString(date) {
-  return (
-    new Date(date).toLocaleDateString("ko-KR") +
-    " " +
-    new Date(date).toLocaleTimeString("ko-KR")
-  );
-}
+import { toLocalDateTimeString } from "../utils/DateUtils";
 
 const TodoItem = ({ todo, onUpdateTodo, onDeleteTodo }) => {
   const onCheckboxChange = (todoId, updateProps) => {
