@@ -1,0 +1,102 @@
+import "./App.css";
+import Header from "./components/Header.jsx";
+import TodoInput from "./components/TodoInput.jsx";
+import TodoList from "./components/TodoList.jsx";
+import { useReducer, useRef } from "react";
+
+const mockDatas = [
+  {
+    id: 1,
+    isDone: false,
+    content: "리액트 공부하기",
+    date: Date.now(),
+  },
+  {
+    id: 2,
+    isDone: false,
+    content: "점심 먹기",
+    date: Date.now(),
+  },
+  {
+    id: 3,
+    isDone: false,
+    content: "운동하기",
+    date: Date.now(),
+  },
+];
+
+class ActionType {
+  static CREATE = Symbol("CREATE");
+  static UPDATE = Symbol("UPDATE");
+  static DELETE = Symbol("DELETE");
+}
+
+function reducer(state, action) {
+  switch (action.type) {
+    case ActionType.CREATE:
+      return [action.data, ...state];
+    case ActionType.UPDATE:
+      return state.map((todo) =>
+        todo.id === action.data.id ? { ...todo, ...action.data } : todo,
+      );
+    case ActionType.DELETE:
+      return state.filter((todo) => todo.id !== action.data.id);
+    default:
+      return state;
+  }
+}
+
+function App() {
+  const [todos, dispatch] = useReducer(reducer, mockDatas);
+
+  const idRef = useRef(todos.length + 1);
+
+  const onCreateTodo = (content) => {
+    dispatch({
+      type: ActionType.CREATE,
+      data: {
+        id: idRef.current++,
+        isDone: false,
+        content: content,
+        date: new Date().toUTCString(),
+      },
+    });
+  };
+
+  const onUpdateTodo = (todoId, updateProps) => {
+    dispatch({
+      type: ActionType.UPDATE,
+      data: {
+        id: todoId,
+        ...updateProps,
+      },
+    });
+  };
+
+  const onDeleteTodo = (todoId) => {
+    dispatch({
+      type: ActionType.DELETE,
+      data: {
+        id: todoId,
+      },
+    });
+  };
+
+  return (
+    <div className="App">
+      <Header />
+      <TodoInput onCreateTodo={onCreateTodo} />
+      <TodoList
+        todos={todos}
+        onUpdateTodo={onUpdateTodo}
+        onDeleteTodo={onDeleteTodo}
+      />
+    </div>
+  );
+}
+
+export default App;
+
+App.defaultProps = {};
+
+App.propTypes = {};
