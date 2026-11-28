@@ -1,8 +1,9 @@
 import "./TodoInput.css";
-import { memo, useRef, useState } from "react";
-import PropTypes from "prop-types";
+import { memo, useRef, useState, useContext } from "react";
+import { TodoDispatchContext } from "../App";
 
-const TodoInput = ({ onCreateTodo }) => {
+const TodoInput = () => {
+  const { onCreateTodo } = useContext(TodoDispatchContext);
   const [content, setContent] = useState("");
 
   const contentInputRef = useRef();
@@ -43,8 +44,6 @@ const TodoInput = ({ onCreateTodo }) => {
   );
 };
 
-TodoInput.propTypes = {
-  onCreateTodo: PropTypes.func.isRequired,
-};
+TodoInput.propTypes = {};
 
 export default memo(TodoInput);

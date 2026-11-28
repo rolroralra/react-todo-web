@@ -2,7 +2,7 @@ import "./App.css";
 import Header from "./components/Header.jsx";
 import TodoInput from "./components/TodoInput.jsx";
 import TodoList from "./components/TodoList.jsx";
-import { useReducer, useRef, useCallback } from "react";
+import { useReducer, useRef, useCallback, createContext, useMemo } from "react";
 
 const mockDatas = [
   {
@@ -24,6 +24,11 @@ const mockDatas = [
     date: Date.now(),
   },
 ];
+
+// eslint-disable-next-line react-refresh/only-export-components
+export const TodoStateContext = createContext([]);
+// eslint-disable-next-line react-refresh/only-export-components
+export const TodoDispatchContext = createContext({});
 
 class ActionType {
   static CREATE = Symbol("CREATE");
@@ -82,15 +87,19 @@ function App() {
     });
   }, []);
 
+  const memoizedDispatch = useMemo(() => {
+    return { onCreateTodo, onUpdateTodo, onDeleteTodo };
+  }, []);
+
   return (
     <div className="App">
       <Header />
-      <TodoInput onCreateTodo={onCreateTodo} />
-      <TodoList
-        todos={todos}
-        onUpdateTodo={onUpdateTodo}
-        onDeleteTodo={onDeleteTodo}
-      />
+      <TodoStateContext.Provider value={todos}>
+        <TodoDispatchContext.Provider value={memoizedDispatch}>
+          <TodoInput />
+          <TodoList />
+        </TodoDispatchContext.Provider>
+      </TodoStateContext.Provider>
     </div>
   );
 }

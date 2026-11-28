@@ -1,10 +1,11 @@
 import "./TodoList.css";
-import TodoItem from "./TodoItem.jsx";
-import { useMemo, useState } from "react";
-import PropTypes from "prop-types";
-import TodoStats from "./TodoStats.jsx";
+import TodoItem from "./TodoItem";
+import { useContext, useMemo, useState } from "react";
+import TodoStats from "./TodoStats";
+import { TodoStateContext } from "../App";
 
-const TodoList = ({ todos = [], onUpdateTodo, onDeleteTodo }) => {
+const TodoList = () => {
+  const todos = useContext(TodoStateContext);
   const [searchInput, setSearchInput] = useState("");
 
   const onChangeSearchInput = (e) => {
@@ -29,22 +30,13 @@ const TodoList = ({ todos = [], onUpdateTodo, onDeleteTodo }) => {
       />
       <div className="todos_wrapper">
         {filteredTodos.map((todo) => (
-          <TodoItem
-            key={todo.id}
-            todo={todo}
-            onUpdateTodo={onUpdateTodo}
-            onDeleteTodo={onDeleteTodo}
-          />
+          <TodoItem key={todo.id} todo={todo} />
         ))}
       </div>
     </div>
   );
 };
 
-TodoList.propTypes = {
-  todos: PropTypes.array,
-  onUpdateTodo: PropTypes.func.isRequired,
-  onDeleteTodo: PropTypes.func.isRequired,
-};
+TodoList.propTypes = {};
 
 export default TodoList;
