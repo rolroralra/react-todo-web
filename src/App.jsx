@@ -2,7 +2,7 @@ import "./App.css";
 import Header from "./components/Header.jsx";
 import TodoInput from "./components/TodoInput.jsx";
 import TodoList from "./components/TodoList.jsx";
-import { useReducer, useRef } from "react";
+import { useReducer, useRef, useCallback } from "react";
 
 const mockDatas = [
   {
@@ -51,7 +51,7 @@ function App() {
 
   const idRef = useRef(todos.length + 1);
 
-  const onCreateTodo = (content) => {
+  const onCreateTodo = useCallback((content) => {
     dispatch({
       type: ActionType.CREATE,
       data: {
@@ -61,9 +61,9 @@ function App() {
         date: new Date().toUTCString(),
       },
     });
-  };
+  }, []);
 
-  const onUpdateTodo = (todoId, updateProps) => {
+  const onUpdateTodo = useCallback((todoId, updateProps) => {
     dispatch({
       type: ActionType.UPDATE,
       data: {
@@ -71,16 +71,16 @@ function App() {
         ...updateProps,
       },
     });
-  };
+  }, []);
 
-  const onDeleteTodo = (todoId) => {
+  const onDeleteTodo = useCallback((todoId) => {
     dispatch({
       type: ActionType.DELETE,
       data: {
         id: todoId,
       },
     });
-  };
+  }, []);
 
   return (
     <div className="App">

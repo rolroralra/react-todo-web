@@ -47,6 +47,4 @@ TodoInput.propTypes = {
   onCreateTodo: PropTypes.func.isRequired,
 };
 
-export default memo(TodoInput, () => {
-  return true;
-});
+export default memo(TodoInput);

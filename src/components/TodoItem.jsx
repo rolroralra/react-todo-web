@@ -2,7 +2,6 @@ import "./TodoItem.css";
 import PropTypes from "prop-types";
 import { toLocalDateTimeString } from "../utils/DateUtils";
 import { memo } from "react";
-import { Todo } from "../types/Todo";
 
 const TodoItem = ({ todo, onUpdateTodo, onDeleteTodo }) => {
   const onCheckboxChange = (todoId, updateProps) => {
@@ -33,6 +32,4 @@ TodoItem.propTypes = {
   onDeleteTodo: PropTypes.func.isRequired,
 };
 
-export default memo(TodoItem, (prevProps, nextProps) => {
-  return Todo.equal(prevProps.todo, nextProps.todo);
-});
+export default memo(TodoItem);
