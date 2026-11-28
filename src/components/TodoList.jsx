@@ -3,7 +3,7 @@ import TodoItem from "./TodoItem.jsx";
 import { useMemo, useState } from "react";
 import PropTypes from "prop-types";
 
-const TodoList = ({ todos, onUpdateTodo, onDeleteTodo }) => {
+const TodoList = ({ todos = [], onUpdateTodo, onDeleteTodo }) => {
   const [searchInput, setSearchInput] = useState("");
 
   const onChangeSearchInput = (e) => {
@@ -37,10 +37,6 @@ const TodoList = ({ todos, onUpdateTodo, onDeleteTodo }) => {
       </div>
     </div>
   );
-};
-
-TodoList.defaultProps = {
-  todos: [],
 };
 
 TodoList.propTypes = {
