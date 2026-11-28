@@ -2,6 +2,7 @@ import "./TodoList.css";
 import TodoItem from "./TodoItem.jsx";
 import { useMemo, useState } from "react";
 import PropTypes from "prop-types";
+import TodoStats from "./TodoStats.jsx";
 
 const TodoList = ({ todos = [], onUpdateTodo, onDeleteTodo }) => {
   const [searchInput, setSearchInput] = useState("");
@@ -20,7 +21,8 @@ const TodoList = ({ todos = [], onUpdateTodo, onDeleteTodo }) => {
 
   return (
     <div className="TodoList">
-      <h4>Todo List ✅</h4>
+      <h3>Todo List ✅</h3>
+      <TodoStats todos={todos} />
       <input
         placeholder="검색어를 입력하세요..."
         onChange={onChangeSearchInput}

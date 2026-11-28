@@ -1,0 +1,59 @@
+.TodoStats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+  border-radius: 10px;
+  background-color: rgb(248, 249, 250);
+}
+
+.TodoStats .progress_header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: gray;
+}
+
+.TodoStats .progress_bar {
+  height: 8px;
+  border-radius: 4px;
+  background-color: rgb(230, 230, 230);
+  overflow: hidden;
+}
+
+.TodoStats .progress_fill {
+  height: 100%;
+  background-color: rgb(37, 147, 255);
+  transition: width 0.3s ease;
+}
+
+.TodoStats .stat_cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.TodoStats .stat_card {
+  padding: 10px;
+  border-radius: 8px;
+  background-color: white;
+  text-align: center;
+}
+
+.TodoStats .stat_value {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.TodoStats .stat_label {
+  font-size: 13px;
+  color: gray;
+}
+
+.TodoStats .stat_card_done .stat_value {
+  color: rgb(37, 147, 255);
+}
+
+.TodoStats .stat_card_notDone .stat_value {
+  color: rgb(255, 120, 80);
+}
