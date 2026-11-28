@@ -1,5 +1,6 @@
 import "./TodoInput.css";
 import { useRef, useState } from "react";
+import PropTypes from "prop-types";
 
 const TodoInput = ({ onCreateTodo }) => {
   const [content, setContent] = useState("");
@@ -40,6 +41,10 @@ const TodoInput = ({ onCreateTodo }) => {
       <button onClick={onSubmit}>추가</button>
     </div>
   );
+};
+
+TodoInput.propTypes = {
+  onCreateTodo: PropTypes.func.isRequired,
 };
 
 export default TodoInput;

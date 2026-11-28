@@ -1,6 +1,7 @@
 import "./TodoList.css";
 import TodoItem from "./TodoItem.jsx";
 import { useMemo, useState } from "react";
+import PropTypes from "prop-types";
 
 const TodoList = ({ todos, onUpdateTodo, onDeleteTodo }) => {
   const [searchInput, setSearchInput] = useState("");
@@ -36,6 +37,16 @@ const TodoList = ({ todos, onUpdateTodo, onDeleteTodo }) => {
       </div>
     </div>
   );
+};
+
+TodoList.defaultProps = {
+  todos: [],
+};
+
+TodoList.propTypes = {
+  todos: PropTypes.array,
+  onUpdateTodo: PropTypes.func.isRequired,
+  onDeleteTodo: PropTypes.func.isRequired,
 };
 
 export default TodoList;

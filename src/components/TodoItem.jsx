@@ -1,4 +1,5 @@
 import "./TodoItem.css";
+import PropTypes from "prop-types";
 
 function toLocalDateTimeString(date) {
   return (
@@ -29,6 +30,12 @@ const TodoItem = ({ todo, onUpdateTodo, onDeleteTodo }) => {
       <button onClick={() => onDeleteButtonClick(todo.id)}>삭제</button>
     </div>
   );
+};
+
+TodoItem.propTypes = {
+  todo: PropTypes.object.isRequired,
+  onUpdateTodo: PropTypes.func.isRequired,
+  onDeleteTodo: PropTypes.func.isRequired,
 };
 
 export default TodoItem;
